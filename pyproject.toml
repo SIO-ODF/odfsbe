@@ -76,3 +76,7 @@ testpaths = [
 namespace_packages = true
 explicit_package_bases = true
 mypy_path = "src"
+
+[tool.codespell]
+skip = "uv.lock,*.ipynb,src/odf/sbe/tests/data/*"
+ignore-words-list = "fo,begining"
