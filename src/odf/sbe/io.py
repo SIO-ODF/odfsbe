@@ -56,7 +56,7 @@ def hex_to_dataset(
     path: Path, errors: ERRORS = "store", encoding="CP437", content_md5=True
 ) -> xr.Dataset:
     _comments = []  #   hex header comments written by deck box/SeaSave
-    out_idx = []  #   zero indexed "row" of the hex line, used for reconsturction of bad files
+    out_idx = []  #   zero indexed "row" of the hex line, used for reconstruction of bad files
     out = []  #   hex bytes out
     # TODO: use read_text when min python version 3.13
     # hex = path.read_text(encoding, newline="")
@@ -113,7 +113,7 @@ def hex_to_dataset(
     data_array.encoding["chunksizes"] = (
         60 * 60 * 24,
         1,
-    )  # chunk every hour of data (for 24hz data), and each column seperately
+    )  # chunk every hour of data (for 24hz data), and each column separately
     # This is about 3~4mb chunks uncompressed depending on how many channels there are
     data_ararys = {"hex": data_array}
 

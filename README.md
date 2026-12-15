@@ -9,7 +9,7 @@ A raw seabird hex + xml + bl to xarray/netCDF 4 and back again library
 * hex + xmlcon + bl file to xarray (and by extension, netCDF4)
 * xarray to hex + xmlcon + bl (byte for byte reproduction is something we should test for)
 - include some way to take out bad scans/data lines, but put them back in for round tripping
-* xarray "hex" to engineering variables, we might want to do this with an accesssor in the library for now since the conversion is so fast...
+* xarray "hex" to engineering variables, we might want to do this with an accessor in the library for now since the conversion is so fast...
 * tests (pytest)
 * typing (mypy)
 * documentation (sphinx)
