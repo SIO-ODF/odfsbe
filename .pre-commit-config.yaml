@@ -35,10 +35,10 @@ repos:
           - pandas-stubs
           - pytest
 
-  - repo: https://github.com/kynan/nbstripout
-    rev: 0.9.2
-    hooks:
-      - id: nbstripout
+  # - repo: https://github.com/kynan/nbstripout
+  #   rev: 0.9.2
+  #   hooks:
+  #     - id: nbstripout
 
   - repo: https://github.com/codespell-project/codespell
     rev: v2.4.3
