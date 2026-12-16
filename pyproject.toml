@@ -42,6 +42,10 @@ dev = [
     "sphinx>=8.2.1",
     "sphinx-autoapi>=3.6.0",
 ]
+docs = [
+    "matplotlib>=3.11.2",
+    "pooch>=1.9.0",
+]
 
 # taken from xarray
 [tool.ruff.lint]
