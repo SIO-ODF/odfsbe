@@ -7,7 +7,7 @@
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
 
 project = "odf.sbe"
-copyright = "2025, odf.sbe Contributors"
+copyright = "2026, odf.sbe Contributors"
 author = "odf.sbe Contributors"
 
 # -- General configuration ---------------------------------------------------
