@@ -54,7 +54,7 @@ def hex_to_dataset(
     if comment_scan_length.sum() == 1:
         line = comments[comment_scan_length]
         line_length = int(line.item().split("= ")[1]) * 2
-    else:  # calcualte from the most common line length in data
+    else:  # calculate from the most common line length in data
         counts_ = np.unique_counts(data_lens)
         line_length = counts_.values[np.argmax(counts_.counts)]
 
