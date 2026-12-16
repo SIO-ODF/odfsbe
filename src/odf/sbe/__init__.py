@@ -11,7 +11,7 @@ filename to var mapping
 If the hex has bad scans and errors is set to "store" (the default)
 "hex_errors" -> string of the bad lines
 
-hex has the first dim of scan, which is also a coordinate, this will be continiously incrimenting by 1 if nothing is wrong with the input hex
+hex has the first dim of scan, which is also a coordinate, this will be continuously incrementing by 1 if nothing is wrong with the input hex
 
 each variable will have following attrs:
 "filename" - name of the input file

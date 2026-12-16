@@ -3,24 +3,26 @@
 [![Doc Build Status](https://github.com/SIO-ODF/odfsbe/actions/workflows/build-docs.yml/badge.svg)](https://sio-odf.github.io/odfsbe/)
 [![Coverage Status](https://coveralls.io/repos/github/SIO-ODF/odfsbe/badge.svg?branch=master)](https://coveralls.io/github/SIO-ODF/odfsbe?branch=master)
 
-A raw seabird hex + xml + bl to xarray/netCDF 4 and back again library
+Read raw SeaBird CTD files (`.hex`, `.xmlcon`, `.bl`, `.hdr`, ...) into xarray, convert them to engineering units, and write them back out byte for byte.
 
-## Goals
-* hex + xmlcon + bl file to xarray (and by extension, netCDF4)
-* xarray to hex + xmlcon + bl (byte for byte reproduction is something we should test for)
-- include some way to take out bad scans/data lines, but put them back in for round tripping
-* xarray "hex" to engineering variables, we might want to do this with an accesssor in the library for now since the conversion is so fast...
-* tests (pytest)
-* typing (mypy)
-* documentation (sphinx)
-- some description of the netCDF data structure...
+## Install
 
-Stretch goals:
-* Making a btl file
-* interpreting the modulo and the sample frequency to make actual timestamped time series variables
+```bash
+pip install odf.sbe
+```
 
-> [!NOTE]
-> The name isn't final, it was quickly made during the GP17-ANT cruise
-> but not developed further on that trip. Since this will likely be the
-> base of some ODF/CCDHO/R2R CTD processing, I wanted it off my laptop
-> as the sole location. -Barna
+## Quick start
+
+```python
+from odf.sbe import read_hex
+import odf.sbe.accessors  # registers the ds.sbe accessor
+
+ds = read_hex("00101.hex")  # finds the .xmlcon, .bl and .hdr next to it
+data = ds.sbe.serialize()  # adds frequencies, voltages, position, etc.
+```
+
+** Documentation, examples and API reference: https://sio-odf.github.io/odfsbe/**
+
+## License
+
+BSD 3-Clause. See [LICENSE.md](https://github.com/SIO-ODF/odfsbe/blob/master/LICENSE.md).

@@ -54,7 +54,7 @@ def hex_to_dataset(
     if comment_scan_length.sum() == 1:
         line = comments[comment_scan_length]
         line_length = int(line.item().split("= ")[1]) * 2
-    else:  # calcualte from the most common line length in data
+    else:  # calculate from the most common line length in data
         counts_ = np.unique_counts(data_lens)
         line_length = counts_.values[np.argmax(counts_.counts)]
 
@@ -92,7 +92,7 @@ def hex_to_dataset(
     data_array.encoding["chunksizes"] = (
         60 * 60 * 24,
         1,
-    )  # chunk every hour of data (for 24hz data), and each column seperately
+    )  # chunk every hour of data (for 24hz data), and each column separately
     # This is about 3~4mb chunks uncompressed depending on how many channels there are
     data_ararys = {"hex": data_array}
 

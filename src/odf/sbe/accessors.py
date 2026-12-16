@@ -66,7 +66,7 @@ class SBEAccessor(Mapping):
             data_rows.append((scans[row].item(), hex_data[start:stop]))
 
         # Chain map will check the dicts in order for the presence of the key
-        # data out is the "final" list of hex strings that will be joined by the line seperator
+        # data out is the "final" list of hex strings that will be joined by the line separator
         data_dict = ChainMap(dict(data_rows), error_rows)
         list_out = []
         for row in range(total_scans):
