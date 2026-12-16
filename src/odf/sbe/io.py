@@ -34,7 +34,7 @@ def string_writer(da: xr.DataArray, check=True) -> bytes:
 def hex_to_dataset(
     path: Path, errors: ERRORS = "store", encoding="CP437", content_md5=True
 ) -> xr.Dataset:
-    out = bytearray()  #   hex bytes out
+    # out = bytearray()  #   hex bytes out
     hex = path.read_text(encoding)
 
     a = np.array(hex.splitlines())
