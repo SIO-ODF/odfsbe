@@ -107,12 +107,12 @@ def test_nmeaposition():
 @pytest.mark.parametrize(
     "sign_byte,lat_sign,lon_sign,newpos",
     [
-        (0b00000000, 1, 1, False),   # N, E
+        (0b00000000, 1, 1, False),  # N, E
         (0b10000000, -1, 1, False),  # S, E
         (0b01000000, 1, -1, False),  # N, W
-        (0b11000000, -1, -1, False), # S, W
-        (0b10000001, -1, 1, True),   # S, E, new fix
-        (0b01000001, 1, -1, True),   # N, W, new fix
+        (0b11000000, -1, -1, False),  # S, W
+        (0b10000001, -1, 1, True),  # S, E, new fix
+        (0b01000001, 1, -1, True),  # N, W, new fix
     ],
 )
 def test_nmeaposition_hemispheres(sign_byte, lat_sign, lon_sign, newpos):
