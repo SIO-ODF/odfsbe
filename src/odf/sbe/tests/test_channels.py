@@ -1,8 +1,13 @@
+from importlib.resources import path
+
 import numpy as np
 import pytest
 import xarray as xr
 
+import odf.sbe.accessors  # noqa: F401
+import odf.sbe.tests.data as test_data
 from odf.sbe import channels
+from odf.sbe.io import read_hex
 
 #   Create a testing line (RR2204, 00301 line 40,000). From xmlcon:
 #   5xF (15 bytes) [0:15]
@@ -97,6 +102,38 @@ def test_nmeaposition():
     with pytest.raises(AttributeError) as err:
         channels._nmeaposition("a string")
     assert "'str' object has no attribute 'astype'" in str(err.value)
+
+
+@pytest.mark.parametrize(
+    "sign_byte,lat_sign,lon_sign,newpos",
+    [
+        (0b00000000, 1, 1, False),   # N, E
+        (0b10000000, -1, 1, False),  # S, E
+        (0b01000000, 1, -1, False),  # N, W
+        (0b11000000, -1, -1, False), # S, W
+        (0b10000001, -1, 1, True),   # S, E, new fix
+        (0b01000001, 1, -1, True),   # N, W, new fix
+    ],
+)
+def test_nmeaposition_hemispheres(sign_byte, lat_sign, lon_sign, newpos):
+    position_bytes = sample_line[:, 27:34].copy()
+    position_bytes[:, 6] = sign_byte
+    result = channels._nmeaposition(xr.DataArray(position_bytes))
+
+    expected_lat = lat_sign * (24 << 16 | 205 << 8 | 5) / 50000
+    expected_lon = lon_sign * (101 << 16 | 126 << 8 | 54) / 50000
+    assert result["latitude"].item() == pytest.approx(expected_lat)
+    assert result["longitude"].item() == pytest.approx(expected_lon)
+    assert result["newpos"].item() is newpos
+
+
+def test_nmeaposition_real_cast():
+    """00101.hdr gives NMEA Latitude = 28 18.77 S, Longitude = 094 59.94 E."""
+    with path(test_data, "00101.hex") as fi:
+        ds = read_hex(fi)
+
+    assert ds.sbe["latitude"][0].item() == pytest.approx(-(28 + 18.77 / 60), abs=1e-3)
+    assert ds.sbe["longitude"][0].item() == pytest.approx(94 + 59.94 / 60, abs=1e-3)
 
 
 def test_sbe_time():
