@@ -34,10 +34,18 @@ def string_writer(da: xr.DataArray, check=True) -> bytes:
 def hex_to_dataset(
     path: Path, errors: ERRORS = "store", encoding="CP437", content_md5=True
 ) -> xr.Dataset:
-    # out = bytearray()  #   hex bytes out
-    hex = path.read_text(encoding)
+    # TODO: use read_text when min python version 3.13
+    # hex = path.read_text(encoding, newline="")
+    with open(path, encoding=encoding, newline="") as f:
+        hex = f.read()
 
-    a = np.array(hex.splitlines())
+    # we are using split instead of splitlines due to mixed line endings in some files
+    # so it has only been seen in the headers
+    _data = hex.split("\r\n")
+    # handle a condition where splitlines will not return an empty line, but split() will
+    if _data[-1] == "":
+        _data = _data[:-1]
+    a = np.array(_data)
     comments_i = np.strings.startswith(a, "*")
     data_i = ~comments_i
 
@@ -54,7 +62,7 @@ def hex_to_dataset(
     if comment_scan_length.sum() == 1:
         line = comments[comment_scan_length]
         line_length = int(line.item().split("= ")[1]) * 2
-    else:  # calcualte from the most common line length in data
+    else:  # calculate from the most common line length in data
         counts_ = np.unique_counts(data_lens)
         line_length = counts_.values[np.argmax(counts_.counts)]
 
