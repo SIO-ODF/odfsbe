@@ -73,6 +73,7 @@ def parse_xmlcon(xml):
     -------
     tuple
         A tuple containing two dictionaries:
+
         - `config_dict` (dict): A dictionary of deck unit configuration
           settings, where keys are the configuration tags and values are their
           respective values.

@@ -108,10 +108,10 @@ def _nmeaposition(bytes_in: xr.DataArray):
     Longitude is a float
     If it is a "new fix" it will be true, otherwise false
 
-    For byte 7:
-    If bit 1 in byte_pos is 1, this is a new position
-    If bit 8 in byte_pos is 1, lat is negative
-    If bit 7 in byte_pos is 1, lon is negative
+    For byte 7 (bits numbered 1-8, where bit 1 is the least significant):
+    If bit 1 (0x01) is set, this is a new position
+    If bit 8 (0x80) is set, lat is negative (southern hemisphere)
+    If bit 7 (0x40) is set, lon is negative (western hemisphere)
     """
     bytes_in = bytes_in.astype("uint32")
     signs_pos_fix = bytes_in[:, 6]
@@ -120,14 +120,10 @@ def _nmeaposition(bytes_in: xr.DataArray):
     lat = (bytes_in[:, 0] << 16 | bytes_in[:, 1] << 8 | bytes_in[:, 2]) / 50000
     lon = (bytes_in[:, 3] << 16 | bytes_in[:, 4] << 8 | bytes_in[:, 5]) / 50000
 
-    # sets the sign to -1 if the respective sign bits are set, 1 if not set.
-    lat_sign = 1 - 2 * ((signs_pos_fix >> 8) & 1)  #   Bit 8 is set if lat negative
-    lon_sign = 1 - 2 * ((signs_pos_fix >> 7) & 1)  #   Bit 7 is set if lon negative
-
-    #   Apply sign multiplications
-    lat = lat * lat_sign
-    lon = lon * lon_sign
-    flag_new_fix = (signs_pos_fix & 1).astype(bool)  # bit 1 is set if this is a new fix
+    #   Apply hemisphere sign multiplications
+    lat = xr.where((signs_pos_fix & 0x80).astype(bool), -lat, lat)
+    lon = xr.where((signs_pos_fix & 0x40).astype(bool), -lon, lon)
+    flag_new_fix = (signs_pos_fix & 0x01).astype(bool)
 
     lat.name = "latitude"
     lon.name = "longitude"
@@ -176,20 +172,27 @@ def get_metadata(hex_data: xr.DataArray, cfg: dict):
     """
     A wrapper of sorts to handle columnar metadata in the source HEX file.
 
-    Columns of the HEX are output in a specific order, based on configuration:
-    ---done with `hex_to_f`, `hex_to_v`---
-    1) Data from the instrument (written to netCDF as `engineering`)
-        a) Frequency (3 bytes each)
-        b) Voltage (12 bits each)
-    ---this wrapper---
+    Columns of the HEX are output in a specific order, based on configuration.
+
+    Done with ``hex_to_f``, ``hex_to_v``:
+
+    1) Data from the instrument (written to netCDF as ``engineering``)
+
+       a) Frequency (3 bytes each)
+       b) Voltage (12 bits each)
+
+    Done with this wrapper:
+
     2) Surface Par (3 bytes) (ODF historically has limited support for this)
     3) NMEA lat/lon (7 bytes)
     4) NMEA depth (3 bytes)
     5) NMEA time (4 bytes) (low byte first)
     6) Additional Data from the instrument
-        a) Pressure temp (12 bits)
-        b) pump status (4 bits)
-        c) modulo byte (1 byte)
+
+       a) Pressure temp (12 bits)
+       b) pump status (4 bits)
+       c) modulo byte (1 byte)
+
     7) System time (4 bytes) (low byte first)
 
     Information about these steps (bytes, equations) is available in SBE's

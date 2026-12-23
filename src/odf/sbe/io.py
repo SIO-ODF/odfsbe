@@ -100,7 +100,7 @@ def hex_to_dataset(
     data_array.encoding["chunksizes"] = (
         60 * 60 * 24,
         1,
-    )  # chunk every hour of data (for 24hz data), and each column seperately
+    )  # chunk every hour of data (for 24hz data), and each column separately
     # This is about 3~4mb chunks uncompressed depending on how many channels there are
     data_ararys = {"hex": data_array}
 
