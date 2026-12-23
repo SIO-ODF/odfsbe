@@ -5,6 +5,7 @@ import xarray as xr
 import odf.sbe.accessors  # noqa: F401
 import odf.sbe.io as odf_io
 import odf.sbe.tests.data as test_data
+import odf.sbe.tests.data.BH25_18 as bh25_18_data
 import odf.sbe.tests.data.HLY0904 as hly_data
 
 
@@ -15,6 +16,25 @@ def test_out():
         expected = fi.read_bytes()
 
     assert ds.sbe.to_hex() == expected
+
+
+def test_read_hex_mixed_line_ends(tmp_path):
+    with path(bh25_18_data, "Station 1A.hex") as fi:
+        ds = odf_io.read_hex(fi)
+
+    # In the initial implementation, this would raise because the output did not match the input file hash
+    ds.sbe.all_to_dir(tmp_path)
+
+    assert "hdr" in ds
+    assert "bl" in ds
+    assert "hex" in ds
+    assert "xmlcon" in ds
+    assert "hex_errors" not in ds
+
+    assert (tmp_path / "Station 1A.bl").exists()
+    assert (tmp_path / "Station 1A.hdr").exists()
+    assert (tmp_path / "Station 1A.hex").exists()
+    assert (tmp_path / "STATION 1A.XMLCON").exists()
 
 
 def test_read_hex_older(tmp_path):

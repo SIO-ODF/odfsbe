@@ -1,0 +1,29 @@
+* Sea-Bird SBE 9 Data File:
+* FileName = C:\Users\Tech\Desktop\Seasave\Raw\CTD_2025\BH25-18_Savage\Station 1A.hdr
+* Software Version Seasave V 7.26.7.121
+* Temperature SN = 4132
+* Conductivity SN = 2728
+* Number of Bytes Per Scan = 31
+* Number of Voltage Words = 4
+* Number of Scans Averaged by the Deck Unit = 1
+* System UpLoad Time = Sep 30 2025 15:28:53
+* NMEA Latitude = 46 44.62 N
+* NMEA Longitude = 092 07.22 W
+* NMEA UTC (Time) = Sep 30 2025  15:28:49
+* Store Lat/Lon Data = Append to Every Scan
+* SBE 11plus V 5.0
+* number of scans to average = 1
+* pressure baud rate = 9600
+* Latitude/Longitude added to scan
+* GPIB address = 0
+* advance primary conductivity  0.000 seconds
+* advance secondary conductivity  0.073 seconds
+* advance voltage 4  0.000 seconds
+* advance voltage 5  0.000 seconds
+* advance voltage 6  0.000 seconds
+* advance voltage 7  0.000 seconds
+* delete word 3 from scan
+* delete word 4 from scan
+* S>
+* System UTC = Sep 30 2025 15:28:53
+*END*
