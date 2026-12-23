@@ -1,3 +1,4 @@
 The 00101.nc was made using an "older" revision of this software, it exists to try to ensure that existing nc files don't have their conversions broken by new changes
 
 HLY0904 - Was the first cruise seen with the older .con and .nav files, station 047 chosen because it was the smallest one
+BH25_18 - This cruise had some strange mixed line endings, in the orig, specifically the NMEA lines had and extra \r char (so \n\r\r)
