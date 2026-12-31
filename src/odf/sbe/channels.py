@@ -113,7 +113,7 @@ def _nmeaposition(bytes_in: xr.DataArray):
     If bit 8 is set, lat is negative (southern hemisphere)
     If bit 7 is set, lon is negative (western hemisphere)
     """
-    bytes_in = bytes_in.astype("uint32")
+    bytes_in = bytes_in.astype("int32")
     signs_pos_fix = bytes_in[:, 6]
 
     #   Compute latitude and longitude
@@ -121,9 +121,16 @@ def _nmeaposition(bytes_in: xr.DataArray):
     lon = (bytes_in[:, 3] << 16 | bytes_in[:, 4] << 8 | bytes_in[:, 5]) / 50000
 
     # Handle hemisphere bits: Bit 8 is south, bit 7 west and count from 1.
-    lat = xr.where(((signs_pos_fix >> 7) & 1).astype(bool), -lat, lat)
-    lon = xr.where(((signs_pos_fix >> 6) & 1).astype(bool), -lon, lon)
+    lat_sign = 1 - 2 * (
+        (signs_pos_fix >> (8 - 1)) & 1
+    )  #   Bit 8 is set if lat negative
+    lon_sign = 1 - 2 * (
+        (signs_pos_fix >> (7 - 1)) & 1
+    )  #   Bit 7 is set if lon negative
 
+    #   Apply sign multiplications
+    lat = lat * lat_sign
+    lon = lon * lon_sign
     flag_new_fix = (signs_pos_fix & 1).astype(bool)  # bit 1 is set if this is a new fix
 
     lat.name = "latitude"
