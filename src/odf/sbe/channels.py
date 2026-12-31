@@ -123,12 +123,11 @@ def _nmeaposition(bytes_in: xr.DataArray):
     # Bit 8 (counting from 1) is set if lat is negative, so shift by 7
     lat = xr.where(((signs_pos_fix >> 7) & 1).astype(bool), -lat, lat)
 
-    # sets the sign to -1 if the respective sign bits are set, 1 if not set.
-    lon_sign = 1 - 2 * ((signs_pos_fix >> 7) & 1)  #   Bit 7 is set if lon negative
+    lon = xr.where(((signs_pos_fix >> 6) & 1).astype(bool), -lon, lon)
 
     #   Apply sign multiplications
     # lat = lat * lat_sign
-    lon = lon * lon_sign
+    # lon = lon * lon_sign
     flag_new_fix = (signs_pos_fix & 1).astype(bool)  # bit 1 is set if this is a new fix
 
     lat.name = "latitude"
