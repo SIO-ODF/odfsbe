@@ -108,21 +108,25 @@ def _nmeaposition(bytes_in: xr.DataArray):
     Longitude is a float
     If it is a "new fix" it will be true, otherwise false
 
-    For byte 7:
-    If bit 1 in byte_pos is 1, this is a new position
-    If bit 8 in byte_pos is 1, lat is negative
-    If bit 7 in byte_pos is 1, lon is negative
+    For byte 7 (bits numbered 1-8, where 1 is LSB):
+    If bit 1 is set, this is a new position
+    If bit 8 is set, lat is negative (southern hemisphere)
+    If bit 7 is set, lon is negative (western hemisphere)
     """
-    bytes_in = bytes_in.astype("uint32")
+    bytes_in = bytes_in.astype("int32")
     signs_pos_fix = bytes_in[:, 6]
 
     #   Compute latitude and longitude
     lat = (bytes_in[:, 0] << 16 | bytes_in[:, 1] << 8 | bytes_in[:, 2]) / 50000
     lon = (bytes_in[:, 3] << 16 | bytes_in[:, 4] << 8 | bytes_in[:, 5]) / 50000
 
-    # sets the sign to -1 if the respective sign bits are set, 1 if not set.
-    lat_sign = 1 - 2 * ((signs_pos_fix >> 8) & 1)  #   Bit 8 is set if lat negative
-    lon_sign = 1 - 2 * ((signs_pos_fix >> 7) & 1)  #   Bit 7 is set if lon negative
+    # Handle hemisphere bits: Bit 8 is south, bit 7 west and count from 1.
+    lat_sign = 1 - 2 * (
+        (signs_pos_fix >> (8 - 1)) & 1
+    )  #   Bit 8 is set if lat negative
+    lon_sign = 1 - 2 * (
+        (signs_pos_fix >> (7 - 1)) & 1
+    )  #   Bit 7 is set if lon negative
 
     #   Apply sign multiplications
     lat = lat * lat_sign
